@@ -1,0 +1,346 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn English</title>
+  <link rel="stylesheet" href="styleb2.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-title">
+      <img src="logo.png" alt="Learn English Logo" />
+      <span role="img" aria-label="bee">🐝</span> B2 LEVEL
+    </div>
+  </header>
+
+      
+      
+  <h2>Level B2</h2>
+
+  <!-- Subtabs -->
+        <nav class="subtabs" role="tablist">
+          <button class="subtab-button" onclick="openSubTab(event, 'b2-listening')" role="tab" aria-selected="true">Listening</button>
+          <button class="subtab-button" onclick="openSubTab(event, 'b2-grammar')" role="tab" aria-selected="false">Grammar</button>
+          <button class="subtab-button" onclick="openSubTab(event, 'b2-speaking')" role="tab" aria-selected="false">Speaking</button>
+          <button class="subtab-button" onclick="openSubTab(event, 'b2-reading')" role="tab" aria-selected="false">Reading</button>
+        </nav>
+
+  <!-- Listening -->
+    <section id="b2-listening" class="subtab-content" style="display: block;">
+    <h3>🎧 Listening Practice</h3>
+    
+          <ul class="topic-list">
+            <li><a href="#Business & Economy">Business & Economy</a></li>
+            <li><a href="#Science & Environment">Science & Environment</a></li>
+            <li><a href="#Art & Creativity">Art & Creativity</a></li>
+          </ul>
+
+          <section id="Business & Economy" class="topic-section">
+            <h4>Business & Economy</h4>
+            <ul>
+               <button onclick="leerFrase('Profit margin')">Profit margin</button>
+               <button onclick="leerFrase('Market trends')">Market trends</button>
+               <button onclick="leerFrase('Supply chain')">Supply chain</button>
+               <button onclick="leerFrase('Competitive advantage')">Competitive advantage</button>
+               <button onclick="leerFrase('Consumer demand')">Consumer demand</button>
+              <button onclick="leerFrase('Financial stability')">Financial stability</button>
+
+            </ul>
+          </section>
+
+          <section id="Science & Environment" class="topic-section">
+            <h4>Science & Environment</h4>
+            <ul>
+              <button onclick="leerFrase('Ecosystem balance')">Ecosystem balance</button>
+              <button onclick="leerFrase('Renewable energy')">Renewable energy</button>
+              <button onclick="leerFrase('Genetic engineering')">Genetic engineering</button>
+              <button onclick="leerFrase('Climate resilience')">Climate resilience</button>
+              <button onclick="leerFrase('Scientific breakthrough')">Scientific breakthrough</button>
+              <button onclick="leerFrase('Sustainability measures')">Sustainability measures</button>
+            </ul>
+          </section>
+
+          <section id="Art & Creativity" class="topic-section">
+            <h4>Art & Creativity</h4>
+            <ul>
+              <button onclick="leerFrase('Abstract expressionism')">Abstract expressionism</button>
+              <button onclick="leerFrase('Literary symbolism')">Literary symbolism</button>
+              <button onclick="leerFrase('Musical composition')">Musical composition</button>
+              <button onclick="leerFrase('Cinematic storytelling')">Cinematic storytelling</button>
+              <button onclick="leerFrase('Artistic interpretation')">Artistic interpretation</button>
+              <button onclick="leerFrase('Creative process')">Creative process</button>
+            </ul>
+          </section>
+           <div id="next-section-btn" style="text-align:right; margin-top:2rem;">
+          <button onclick="mostrarSiguienteSubtab()" style="font-size:1.2rem;">
+          ➡️ Next
+          </button>
+          </div>
+        </section> <!--END LISTENING B1+-->
+
+ <!-- Grammar B2-->
+      <section id="b2-grammar" class="subtab-content" style="display: none;">
+        <h3>Grammar Practice</h3>
+        <div id="subtab-grammar">
+<!-- 1. HYPOTHETICAL SITUATIONS -->
+<article class="activity-card">
+  <h3>Subjunctive Mood – Hypothetical Situations</h3>
+  <p><strong>1.Choose the correct sentence:</strong>"If I ___ president, I would improve education."</p>
+  <button onclick="checkAnswer(this, false)">was</button>
+  <button onclick="checkAnswer(this, true)">were</button>
+  <button onclick="checkAnswer(this, false)">am</button>
+  <button onclick="checkAnswer(this, false)">be</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 2. CLEFT SENTENCES -->
+<article class="activity-card">
+  <h3>Emphasis</h3>
+  <p><strong>2.Which sentence correctly emphasizes the subject?</strong></p>
+  <button onclick="checkAnswer(this, true)">It was my sister who won the competition.</button>
+  <button onclick="checkAnswer(this, false)">My sister was the competition winner.</button>
+  <button onclick="checkAnswer(this, false)">My sister, the winner, was happy.</button>
+  <button onclick="checkAnswer(this, false)">The winner was my sister.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!--3.Omitting Words-->
+<article class="activity-card">
+  <h3>Omitting Words</h3>
+  <p><strong>3.Choose the sentence with proper ellipsis use:</strong> <br>"I can play the piano, and my brother can ___ too."</p>
+  <button onclick="checkAnswer(this, true)">She could have studied harder for the exam.</button>
+  <button onclick="checkAnswer(this, false)">She could study harder for the exam.</button>
+  <button onclick="checkAnswer(this, false)">She could studied harder for the exam.</button>
+  <button onclick="checkAnswer(this, false)">She could has studied harder for the exam.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+
+<!-- 4. Converting Verbs to Nouns -->
+<article class="activity-card">
+  <h3>Converting Verbs to Nouns</h3>
+  <p><strong>4. What is the correct nominalized form?</strong><br>"The manager decided to improve work conditions."</p>
+  <button onclick="checkAnswer(this, true)">The manager made an improvement in work conditions.</button>
+  <button onclick="checkAnswer(this, false)">The manager improved conditions at work.</button>
+  <button onclick="checkAnswer(this, false)">The manager wants better conditions.</button>
+  <button onclick="checkAnswer(this, false)">Work conditions are decided by the manager.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 5. Shortening Sentences -->
+<article class="activity-card">
+  <h3>Shortening Sentences</h3>
+  <p><strong>5. Choose the correct transformation:</strong>"Since he was exhausted, he went to bed early."</p>
+  <button onclick="checkAnswer(this, true)">Exhausted, he went to bed early.</button>
+  <button onclick="checkAnswer(this, false)">He went to bed early because tired.</button>
+  <button onclick="checkAnswer(this, false)">Exhausting, he slept early.</button>
+  <button onclick="checkAnswer(this, false)">Tired he went to bed.</button>
+  <p class="message-result"></p>
+    <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+
+<!-- 6. Formal Structures -->
+<article class="activity-card">
+  <h3>Formal Structures</h3>
+  <p><strong>6. Which sentence is correct?</strong></p>
+  <button onclick="checkAnswer(this, true)">Hardly had the meeting started when the phone rang.</button>
+  <button onclick="checkAnswer(this, false)">Hardly the meeting started when the phone rang.</button>
+  <button onclick="checkAnswer(this, false)">The meeting started hardly when the phone rang.</button>
+    <button onclick="checkAnswer(this, false)">The phone hardly rang when the meeting started.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 7. Softening Statements -->
+<article class="activity-card">
+  <h3>Softening Statements</h3>
+  <p><strong>7. Which sentence properly uses hedging?</strong></p>
+  <button onclick="checkAnswer(this, true)">It seems that the economy is improving.</button>
+  <button onclick="checkAnswer(this, false)">The economy is improving quickly.</button>
+  <button onclick="checkAnswer(this, false)">The economy has definitely improved.</button>
+  <button onclick="checkAnswer(this, false)">Everyone knows the economy is perfect now.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 8. Progressing Change-->
+<article class="activity-card">
+  <h3>Progressing Change</h3>
+  <p><strong>8.Which sentence correctly expresses increasing change?</strong></p>
+  <button onclick="checkAnswer(this, false)">The more I studied, more I understand.</button>
+  <button onclick="checkAnswer(this, true)">The more I study, the more I understand.</button>
+  <button onclick="checkAnswer(this, false)">I study more and I understand.</button>
+  <button onclick="checkAnswer(this, false)">Studying makes me understand.</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 9. Natural Word Combinations -->
+<article class="activity-card">
+  <h3>Natural Word Combinations</h3>
+  <p><strong>9. Choose the best collocation:</strong>"This book provides ___ insight into global economics."</p>
+  <button onclick="checkAnswer(this, false)">heavy.</button>
+  <button onclick="checkAnswer(this, false)">deep.</button>
+  <button onclick="checkAnswer(this, true)">valuable</button>
+  <button onclick="checkAnswer(this, false)">weighty</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>    
+
+<!-- 10. Advanced Relative Clauses -->
+<article class="activity-card">
+  <h3>Advanced Relative Clauses</h3>
+  <p><strong>10. Which sentence correctly uses an advanced relative clause?</strong></p>
+  <button onclick="checkAnswer(this, false)">The man stolen car was upset.</button>
+  <button onclick="checkAnswer(this, false)">The man which car was stolen is upset.</button>
+  <button onclick="checkAnswer(this, false)">The man who car stolen was upset.</button>
+  <button onclick="checkAnswer(this, true)">The man, whose car was stolen, was upset.</button>
+  <p class="message-result"></p>
+    <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+ <div id="next-section-btn" style="text-align:right; margin-top:2rem;">
+          <button onclick="mostrarSiguienteSubtab()" style="font-size:1.2rem;">
+          ➡️ Next
+          </button>
+          </div>
+</section><!---End grammar B2-->
+
+<!-- Speaking B2-->
+<section id="b2-speaking" class="subtab-content" style="display: none;">
+  <h3>🗣️ Speaking Section</h3>
+  <div class="speaking-exercise">
+    
+    <!-- Tarjeta 1: Art -->
+    <article class="activity-card" data-dialogos='[
+      { "pregunta": "I love abstract expressionism—colors can express emotions.", "respuesta": "Like literary symbolism, where objects hold deeper meaning." },
+      { "pregunta": "Exactly! Music does this through musical composition.", "respuesta": "And films use cinematic storytelling for emotional impact." },
+      { "pregunta": "Every piece allows artistic interpretation by the audience.", "respuesta": "That’s what makes the creative process so exciting!" }
+    ]'>
+      <p>🎨🖌️<strong>Topic:</strong> Art in Motion</p>  
+      <p><strong>Say aloud:</strong> <span class="fraseObjetivo"></span></p>
+      <button class="speakBtn">🎤 Speak</button>
+      <button class="repeatPhraseBtn">🔊 Listen</button>
+      <p class="resultado"></p>
+      <p class="mensajeError error-message hidden">❌ Incorrect. Try again.</p>
+      <button class="retryBtn hidden">🔄 Retry</button>
+      <p class="message-result"></p>
+      <button class="nextBtn">➡️ Next</button>
+      <button class="repeatAnswerBtn hidden">🗣️ Listen</button>
+    </article>
+
+  <!-- Tarjeta 2: University -->
+<article class="activity-card" data-dialogos='[
+  { "pregunta": "Did you finish the task that teacher Irina sent about the ecosystem balance?", "respuesta": "Yes, I researched its impact on animals." },
+  { "pregunta": "I wrote about renewable energy and its effects.", "respuesta": "Interesting! I also included climate resilience." },
+  { "pregunta": "Did you see the article on the scientific breakthrough in solar energy?", "respuesta": "Yes, it discusses new sustainability measures." },
+  { "pregunta": "What about the genetic engineering section?", "respuesta": "I’ll explain it with examples in class." }
+]'>
+  <p>🏫 <strong>Topic:</strong> Choosing the Right Path!</p>  
+  <p><strong>Say aloud:</strong> <span class="fraseObjetivo"></span></p>
+  <button class="speakBtn">🎤 Speak</button>
+  <button class="repeatPhraseBtn">🔊 Listen</button>
+  <p class="resultado"></p>
+  <p class="mensajeError error-message hidden">❌ Incorrect. Try again.</p>
+  <button class="retryBtn hidden">🔄 Retry</button>
+  <p class="message-result"></p>
+  <button class="nextBtn">➡️ Next</button>
+  <button class="repeatAnswerBtn hidden">🗣️ Listen</button>
+</article>
+  </div>
+   <div id="next-section-btn" style="text-align:right; margin-top:2rem;">
+          <button onclick="mostrarSiguienteSubtab()" style="font-size:1.2rem;">
+          ➡️ Next
+          </button>
+          </div>
+</section> <!-----End Speaking B1+-->
+
+ <!-- Reading B2-->
+        <section id="b2-reading" class="subtab-content" style="display: none;">
+         <article class="activity-card">
+            <h3>📖 Reading Section</h3>
+            <h4>The Startup Gamble</h4>
+            <p>Emma always dreamed of starting her own company. After researching market trends, she realized there was growing consumer demand for eco-friendly fashion.</p>
+            <p>She worked hard to build a strong supply chain and ensure her brand had a competitive advantage.</p>
+            <p>At first, profits were low, and she struggled to maintain financial stability. However, by adjusting her strategy, she improved her profit margin and expanded her business. After two years, her startup became one of the leading brands in sustainable clothing.</p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+           <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>What helped Emma’s startup grow?</strong></p>
+            <button onclick="checkReadingAnswer(this, false)">Ignoring market trends</button>
+            <button onclick="checkReadingAnswer(this, true)">Adjusting her strategy</button>
+            <button onclick="checkReadingAnswer(this, false)">Raising prices too high</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>
+
+          <article class="activity-card">
+            <h4>The Future of Energy</h4>
+           <p>Liam was passionate about environmental issues and wanted to develop renewable energy solutions.<br> His team studied ecosystem balance and how different technologies affected nature.<br> They worked on projects promoting climate resilience by creating solar-powered devices.</p>
+           <p>During an experiment, they achieved a major scientific breakthrough that made solar panels more efficient. These new panels followed sustainability measures, reducing waste and increasing energy output. Their work in genetic engineering also helped plants adapt to changing weather conditions. </p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+           <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>What breakthrough did Liam’s team achieve?</strong></p>
+            <button onclick="checkReadingAnswer(this, false)">Creating more plastic waste</button>
+            <button onclick="checkReadingAnswer(this, false)">Making fossil fuels stronger</button>
+            <button onclick="checkReadingAnswer(this, true)">Improving solar panels</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>
+
+          <article class="activity-card">
+            <h4>A Hidden Talent</h4>
+            <p>Andre had always admired abstract expressionism, but she had never tried painting herself. One day, she decided to experiment. She loved the freedom of artistic interpretation and used bold colors in her work.</p>
+            <p>As she learned more about cinematic storytelling, she realized that movies and paintings shared a lot in common. Inspired by literary symbolism, she started adding deeper meanings to her art. Soon, her musical composition skills helped her design a gallery that mixed sound and visuals, showcasing her creative process in a unique way.</p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+            <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>What did Sofia discover about painting and movies?</strong></p>
+            <button onclick="checkReadingAnswer(this, false)">Movies are only about actors</button>
+            <button onclick="checkReadingAnswer(this, false)">Painting has no deep meaning</button>
+            <button onclick="checkReadingAnswer(this, true)">They both use storytelling</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>
+          </section> <!----End Reading B2-->  
+</section> <!---End B2-->
+      </section>
+    </main>
+  </div>
+<audio id="audio-good-job" src="Great progress.mp3" preload="auto"></audio>
+  <footer>
+  <h5>&copy; Mahanaym 2025 By Elizabeth Román</h5>
+</footer>
+
+  <script src="scriptb2.js"></script>
+</body>
+</html>

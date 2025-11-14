@@ -1,0 +1,639 @@
+/* style.css - RESPONSIVO PARA TODOS LOS TELÉFONOS + COMPACTO + PROFESIONAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow-x: hidden;
+}
+
+/* RECUADRO QUE SE ADAPTA A TODO */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;           /* PC y tablets grandes */
+    min-width: 300px;
+    height: 640px;
+    background: #1e1e2e;
+    border-radius: 34px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    overflow: hidden;
+}
+
+/* OVERLAY */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.overlay {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    color: white;
+}
+
+.overlay-panel h1 {
+    font-size: clamp(32px, 8vw, 46px);
+    font-weight: 700;
+    color: #00ccff;
+    margin-bottom: 10px;
+    text-shadow: 0 3px 12px rgba(0,204,255,0.6);
+}
+
+.overlay-panel p {
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: #e0d0ff;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.overlay-right { right: 0; }
+
+/* FORMULARIOS COMPACTOS */
+.form-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    transition: all 0.6s ease-in-out;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Por defecto: sign-in visible en la izquierda, sign-up fuera a la derecha */
+.sign-in-container {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+}
+.sign-up-container {
+    transform: translateX(100%); /* fuera a la derecha por defecto */
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Cuando se activa la clase, mostrar sign-up en la derecha y desplazar sign-in a la izquierda */
+.container.right-panel-active .sign-up-container {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 5;
+}
+
+.container.right-panel-active .sign-in-container {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Overlay: mueve el fondo para que el lado izquierdo muestre la otra información */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.overlay {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Al activar: desplazar overlay hacia la izquierda para mostrar la parte derecha (register) */
+.container.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+form {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;                     /* SÚPER UNIDO */
+    width: 100%;
+    max-width: 380px;
+    padding: 0 30px;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 36px);
+    font-weight: 700;
+    color: #00ccff;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+label {
+    color: #99ccff;
+    font-weight: 600;
+    font-size: clamp(12px, 3vw, 14px);
+    text-align: left;
+    margin-bottom: 2px;
+}
+
+input, select {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid #00ccff;
+    padding: clamp(10px, 3vw, 14px) 16px;
+    width: 100%;
+    border-radius: 14px;
+    font-size: clamp(13px, 3.5vw, 15px);
+    color: white;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.6);
+    font-size: clamp(12px, 3vw, 14px);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #99ccff;
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 0 12px rgba(153,204,255,0.6);
+}
+
+select option { color: #000; background: #fff; }
+
+/* BOTÓN NEXT COMPACTO */
+button:not(.ghost) {
+    background: linear-gradient(to right, #00ccff, #007acc);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: clamp(12px, 3.5vw, 16px);
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: clamp(15px, 4vw, 18px);
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 6px;
+    transition: 0.3s;
+}
+
+button:not(.ghost):hover {
+    background: linear-gradient(to right, #007acc, #00ccff);
+    transform: translateY(-3px);
+}
+
+/* "AREN'T YOU REGISTERED?" DEBAJO */
+.register-link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: clamp(13px, 3.2vw, 15px);
+    color: #e0d0ff;
+}
+
+.register-link a {
+    color: #00ccff;
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: clamp(14px, 3.5vw, 16px);
+}
+
+/* BOTÓN GHOST */
+button.ghost {
+    background: transparent;
+    border: 2.5px solid white;
+    color: white;
+    padding: clamp(10px, 3vw, 14px) clamp(30px, 8vw, 50px);
+    font-size: clamp(14px, 3.5vw, 17px);
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* ============================================
+   PANEL DOCENTE - TEACHER PANEL
+   ============================================ */
+
+#teacherPanel {
+    display: none;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+#teacherPanel h1 {
+    font-size: clamp(28px, 7vw, 36px);
+    color: #00ccff;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 204, 255, 0.3);
+}
+
+#teacherPanel p {
+    color: #99ccff;
+    font-size: clamp(14px, 3.5vw, 16px);
+    margin-bottom: 20px;
+}
+
+/* LISTA DE ESTUDIANTES - SCROLLABLE */
+#studentList {
+    max-height: 65vh; /* Responsive: 65% de altura de viewport */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    border: 2px solid rgba(0, 204, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(0, 204, 255, 0.02);
+    margin: 15px auto;
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* TARJETA DE ESTUDIANTE */
+.student-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #00ccff;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: left;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.student-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #99ccff;
+    box-shadow: 0 6px 16px rgba(0, 204, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.student-card strong {
+    color: #00ccff;
+    font-size: clamp(15px, 4vw, 17px);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.student-card small {
+    display: block;
+    font-size: clamp(12px, 3vw, 14px);
+    margin: 3px 0;
+    color: #e0d0ff;
+}
+
+/* SCROLLBAR PERSONALIZADA - WEBKIT (Chrome, Safari, Edge) */
+#studentList::-webkit-scrollbar {
+    width: 10px;
+}
+
+#studentList::-webkit-scrollbar-track {
+    background: rgba(0, 204, 255, 0.05);
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+#studentList::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #00ccff, #007acc);
+    border-radius: 10px;
+    border: 2px solid rgba(30, 30, 46, 0.5);
+    transition: 0.3s;
+}
+
+#studentList::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #007acc, #00ccff);
+    box-shadow: 0 0 8px rgba(0, 204, 255, 0.5);
+}
+
+/* SCROLLBAR FIREFOX */
+#studentList {
+    scrollbar-color: linear-gradient(to bottom, #00ccff, #007acc) rgba(0, 204, 255, 0.05);
+    scrollbar-width: thin;
+}
+
+/* BOTONES EN TARJETA DE ESTUDIANTE */
+.student-card button {
+    flex: 1;
+    background: linear-gradient(to right, #00ccff, #007acc);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: clamp(11px, 2.5vw, 13px);
+    transition: all 0.3s ease;
+    margin-top: 8px;
+}
+
+.student-card button:first-of-type {
+    margin-right: 6px;
+}
+
+.student-card button:hover {
+    background: linear-gradient(to right, #007acc, #00ccff);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 204, 255, 0.3);
+}
+
+.student-card button:active {
+    transform: translateY(0);
+}
+
+/* BOTÓN DELETE - ROJO */
+.student-card button:last-child {
+    background: linear-gradient(to right, #dc3545, #c82333);
+}
+
+.student-card button:last-child:hover {
+    background: linear-gradient(to right, #c82333, #dc3545);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* MODAL DE PROGRESO */
+.progress-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1e1e2e;
+    color: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 2px solid #00ccff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    max-width: 450px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    font-size: clamp(13px, 3.5vw, 15px);
+    animation: slideInModal 0.3s ease-out;
+}
+
+@keyframes slideInModal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -55%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.progress-modal h3 {
+    color: #00ccff;
+    font-size: clamp(20px, 5vw, 24px);
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 204, 255, 0.3);
+}
+
+.progress-modal h4 {
+    color: #99ccff;
+    font-size: clamp(16px, 4vw, 18px);
+    margin-top: 15px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+    padding-bottom: 5px;
+}
+
+.progress-modal ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.progress-modal li {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border-left: 3px solid #00ccff;
+    font-size: clamp(12px, 3vw, 14px);
+    transition: 0.3s;
+}
+
+.progress-modal li:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+}
+
+.progress-modal p {
+    color: #e0d0ff;
+    text-align: center;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.progress-modal button {
+    background: linear-gradient(to right, #00ccff, #007acc);
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    font-size: clamp(14px, 3.5vw, 16px);
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.progress-modal button:hover {
+    background: linear-gradient(to right, #007acc, #00ccff);
+    box-shadow: 0 6px 16px rgba(0, 204, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.progress-modal button:active {
+    transform: translateY(0);
+}
+
+/* SCROLLBAR PARA MODAL */
+.progress-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.progress-modal::-webkit-scrollbar-track {
+    background: rgba(0, 204, 255, 0.05);
+    border-radius: 10px;
+}
+
+.progress-modal::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #00ccff, #007acc);
+    border-radius: 10px;
+}
+
+.progress-modal::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #007acc, #00ccff);
+}
+
+/* ============================================
+   ALERTAS TEMPORALES
+   ============================================ */
+.alerta-temp {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, #00ccff, #007acc);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 6px 16px rgba(0, 204, 255, 0.4);
+    font-size: clamp(13px, 3vw, 15px);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLETS Y MÓVILES
+   ============================================ */
+@media (max-width: 860px) {
+    #teacherPanel {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    #teacherPanel h1 {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    #studentList {
+        max-height: 55vh;
+        width: 95%;
+        padding: 8px;
+    }
+
+    .student-card {
+        padding: 12px;
+    }
+
+    .student-card button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .progress-modal {
+        max-width: 90%;
+        max-height: 75vh;
+        padding: 15px;
+    }
+
+    .progress-modal h3 {
+        font-size: 18px;
+    }
+
+    .progress-modal h4 {
+        font-size: 15px;
+    }
+
+    .progress-modal li {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    #teacherPanel {
+        padding: 10px;
+    }
+
+    #teacherPanel h1 {
+        font-size: 20px;
+    }
+
+    #studentList {
+        max-height: 50vh;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .student-card {
+        padding: 10px;
+    }
+
+    .student-card button {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .progress-modal {
+        max-width: 95%;
+        width: 95%;
+        padding: 12px;
+    }
+
+    .progress-modal h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+}
+
+/* PC grandes - diseño completo */
+@media (min-width: 1025px) {
+    .container {
+        max-width: 960px;
+        height: 680px;
+    }
+}

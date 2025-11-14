@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brainlish</title>
+  <link rel="icon" type="image/png" href="icon-logo.png">
+  <link rel="stylesheet" href="styleb1plus.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-title">
+      <img src="logo.png" alt="Brainlish Logo" />
+      <span role="img" aria-label="bee">🐝</span> B1+ LEVEL
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar for Subtabs -->
+    <aside class="sidebar" id="sidebar">
+      <button class="toggle-arrow" onclick="toggleSidebar()">➡</button>
+      <nav class="subtabs" role="tablist">
+        <!-- Botones modificados para incluir iconos y etiquetas para el colapsado -->
+        <button class="subtab-button" onclick="openSubTab(event, 'b1-listening')" role="tab" aria-selected="true">
+            <span class="subtab-icon">🎧</span>
+            <span class="subtab-label">Listening</span>
+        </button>
+        <button class="subtab-button" onclick="openSubTab(event, 'b1-grammar')" role="tab" aria-selected="false">
+            <span class="subtab-icon">📚</span>
+            <span class="subtab-label">Grammar</span>
+        </button>
+        <button class="subtab-button" onclick="openSubTab(event, 'b1-speaking')" role="tab" aria-selected="false">
+            <span class="subtab-icon">🗣️</span>
+            <span class="subtab-label">Speaking</span>
+        </button>
+        <button class="subtab-button" onclick="openSubTab(event, 'b1-reading')" role="tab" aria-selected="false">
+            <span class="subtab-icon">📖</span>
+            <span class="subtab-label">Reading</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      
+        <!-- Listening -->
+        <section id="b1-listening" class="subtab-content" style="display: block;">
+          <h3>🎧 Listening Practice</h3>   
+
+        <section id="Useful Expressions" class="topic-section">
+          <h4>Useful Expressions</h4>
+          <p>💡 Click on the pictures to listen to the pronunciation!</p>
+          <div class="image-container">
+
+
+             <li class="play-word"> <button onclick="readPhrase('To come up with')">To come up with</button>
+                <img src="Useful Expressions/To come up with.jpeg" alt="To come up with">
+                <p>Idear</p>
+              </li>
+  
+               
+                 <li class="play-word"> <button onclick="readPhrase('To get the hang of')">To get the hang of</button>
+                <img src="Useful Expressions/To get the hang of.jpg" alt="To get the hang of">
+                <p>Agarrarle el truco</p>
+              </li>
+
+
+              <li class="play-word"> <button onclick="readPhrase('To go the extra mile')">To go the extra mile</button>
+                <img src="Useful Expressions/To go the extra mile.jpeg" alt="To go the extra mile">
+                <p>Hacer un esfuerzo adicional</p>              
+              </li>
+            
+            
+              <li class="play-word"> <button onclick="readPhrase('To make up your mind')">To make up your mind</button>
+                <img src="Useful Expressions/To make up your mind.jpeg" alt="To make up your mind">
+                <p>Decidirse</p>
+              </li> 
+           
+              <li class="play-word"> <button onclick="readPhrase('To run out of')">To run out of</button>
+                <img src="Useful Expressions/To run out of.jpeg" alt="To run out of">
+                <p>Quedarse sin</p>
+              </li> 
+            
+              <li class="play-word"> <button onclick="readPhrase('To take into account')">To take into account</button>
+                <img src="Useful Expressions/To take into account.jpeg" alt="To take into account">
+                <p>Tener en cuenta</p>
+              </li>   
+            
+            </div>
+          </section>
+
+
+          <section id="Technology" class="topic-section">
+                <h4>Technology</h4>
+                <div class="image-container">
+
+
+             <li class="play-word"> <button onclick="readPhrase('Browse')">Browse</button>
+                <img src="Technology/Browse.jpeg" alt="Browse">
+                <p>Navegar</p>
+              </li>
+  
+               
+                 <li class="play-word"> <button onclick="readPhrase('Cybersecurity')">Cybersecurity</button>
+                <img src="Technology/Cybersecurity.jpeg" alt="Cybersecurity">
+                <p>Ciberseguridad</p>
+              </li>
+
+
+              <li class="play-word"> <button onclick="readPhrase('Landmark')">Landmark</button>
+                <img src="Technology/Encryption.jpeg" alt="Encryption">
+                <p>Encriptación</p>
+                </li>
+            
+              <li class="play-word"> <button onclick="readPhrase('Streaming')">Streaming</button>
+                <img src="Technology/Streaming.jpeg" alt="Streaming">
+                <p>Transmisión en vivo</p>
+              </li> 
+
+
+              <li class="play-word"> <button onclick="readPhrase('Upgrade')">Upgrade</button>
+                <img src="Technology/Upgrade.jpeg" alt="Upgrade">
+                <p>Actualizar</p>
+              </li>
+
+           
+              <li class="play-word"> <button onclick="readPhrase('User Friendly')">User Friendly</button>
+                <img src="Technology/User Friendly.jpeg" alt="User Friendly">
+                <p>Fácil de usar</p>
+              </li>            
+            </div>
+          </section>
+
+
+
+        <section id="Travel & Culture" class="topic-section">
+                <h4>Travel & Culture</h4>
+                <div class="image-container">
+
+
+             <li class="play-word"> <button onclick="readPhrase('Cultural inmersion')">Cultural inmersion</button>
+                <img src="Travel & Culture/Cultural inmersion.jpeg" alt="Cultural inmersion">
+                <p>Inmersión cultural</p>
+              </li>
+  
+               
+                 <li class="play-word"> <button onclick="readPhrase('Customs')">Customs</button>
+                <img src="Travel & Culture/Customs.jpeg" alt="Customs">
+                <p>Aduana</p>
+              </li>
+
+
+              <li class="play-word"> <button onclick="readPhrase('Landmark')">Landmark</button>
+                <img src="Travel & Culture/Landmark.jpeg" alt="Landmark">
+                <p>Atracción turística</p>
+              </li>
+            
+            
+              <li class="play-word"> <button onclick="readPhrase('Local cuisine')">Local cuisine</button>
+                <img src="Travel & Culture/Local cuisine.jpeg" alt="Local cuisine">
+                <p>Cocina local</p>
+              </li> 
+           
+              <li class="play-word"> <button onclick="readPhrase('Sightseeing')">Sightseeing</button>
+                <img src="Travel & Culture/Sightseeing.jpeg" alt="Sightseeing">
+                <p>Hacer Turísmo</p>
+              </li> 
+            
+              <li class="play-word"> <button onclick="readPhrase('Travel itinerary')">Travel itinerary</button>
+                <img src="Travel & Culture/Travel itinerary.jpeg" alt="Travel itinerary">
+                <p>Itinerario de viaje</p>
+              </li>   
+            
+            </div>
+          </section>
+
+        </section> <!--END LISTENING-->
+
+<!-- Grammar -->
+      <section id="b1-grammar" class="subtab-content" style="display: none;">
+        <h3>Grammar Practice</h3>
+        <div id="subtab-grammar">
+
+<!-- 1. VERBAL TIMES -->
+<article class="activity-card" data-actividad-id="actividad1(Grammar)">
+  <p><strong>1. I __________ (see) that movie before.</strong></p>
+  <button onclick="checkAnswer(this, false)">saw</button>
+  <button onclick="checkAnswer(this, true)">have seen</button>
+  <button onclick="checkAnswer(this, false)">see</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 2. FIRST CONDITIONAL -->
+<article class="activity-card" data-actividad-id="actividad2 (Grammar)">
+  <p><strong>2. If it rains, we __________ at home.</strong></p>
+  <button onclick="checkAnswer(this, false)">stays</button>
+  <button onclick="checkAnswer(this, true)">will stay</button>
+  <button onclick="checkAnswer(this, false)">stayed</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!--3.Order the phrase-->
+<article class="activity-card" id="click-drop-activity" data-actividad-id="actividad3 (Grammar)">
+  <p><strong>3. Put the words in the correct order (click to build):</strong></p>
+
+  <!-- Contenedor de opciones -->
+  <div id="wordOptions" class="drag-container"></div>
+
+  <!-- Cuadro donde se van colocando las palabras -->
+  <div id="sentenceBox" class="sentence-box"></div>
+
+  <!-- Botones de control -->
+  <button id="checkBtn" onclick="checkClickOrder()">Check Order</button>
+  <button class="retry-btn" style="display:none; margin-top: 10px;" onclick="setupClickWords()">
+    🔄 Try again
+  </button>
+
+  <!-- Resultado -->
+  <p class="message-result"></p>
+</article>
+
+
+<!-- 4. Reported Speech -->
+<article class="activity-card" data-actividad-id="actividad4 (Grammar)">
+  <p><strong>4. She said, “I am tired.” → She said __________.</strong></p>
+  <button onclick="checkAnswer(this, false)">she is tired</button>
+  <button onclick="checkAnswer(this, true)">she was tired</button>
+  <button onclick="checkAnswer(this, false)">she will be tired</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 5. MODAL VERBS -->
+<article class="activity-card" data-actividad-id="actividad5 (Grammar)">
+  <p><strong>5. You __________ study more if you want to pass the test.</strong></p>
+  <button onclick="checkAnswer(this, true)">should</button>
+  <button onclick="checkAnswer(this, false)">might</button>
+  <button onclick="checkAnswer(this, false)">can</button>
+  <p class="message-result"></p>
+    <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+
+<!-- 6. VERBS WITH -ING / TO -->
+<article class="activity-card" data-actividad-id="actividad6 (Grammar)">
+  <p><strong>6. I enjoy __________ books.</strong></p>
+  <button onclick="checkAnswer(this, false)">read</button>
+  <button onclick="checkAnswer(this, true)">reading</button>
+  <button onclick="checkAnswer(this, false)">to read</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 7. PASSIVE VOICE -->
+<article class="activity-card" data-actividad-id="actividad7 (Grammar)">
+  <p><strong>7. They build houses. → __________.</strong></p>
+  <button onclick="checkAnswer(this, true)">Houses are built</button>
+  <button onclick="checkAnswer(this, false)">Houses were build</button>
+  <button onclick="checkAnswer(this, false)">Houses is built</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 8. Relative clauses -->
+<article class="activity-card" data-actividad-id="actividad8 (Grammar)">
+  <p><strong>8. Combine: The man is my teacher. He is wearing a hat.</strong></p>
+  <button onclick="checkAnswer(this, true)">The man who is wearing a hat is my teacher</button>
+  <button onclick="checkAnswer(this, false)">The man is wearing a hat who is my teacher</button>
+  <button onclick="checkAnswer(this, false)">My teacher is the man which is wearing a hat</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>
+
+<!-- 9. Question tags -->
+<article class="activity-card" data-actividad-id="actividad9 (Grammar)">
+  <p><strong>9. She’s coming to the party, __________?</strong></p>
+  <button onclick="checkAnswer(this, true)">isn’t she?</button>
+  <button onclick="checkAnswer(this, false)">is she?</button>
+  <button onclick="checkAnswer(this, false)">wasn’t she?</button>
+  <p class="message-result"></p>
+  <button class="retry-btn" onclick="resetCard(this)" style="display:none; margin-top: 10px;">
+  🔄 Try again
+</button>
+</article>    
+
+<!-- 10. Matching activity -->
+
+<article class="activity-card" id="match-activity" data-actividad-id="actividad10 (Grammar)">
+  <p><strong>10. Match each word with its corresponding image:</strong></p>
+
+  <!-- Fila de palabras -->
+  <div class="match-row" id="wordRow"></div>
+
+  <!-- Fila de imágenes -->
+  <div class="match-row" id="imageRow"></div>
+
+  <!-- Resultado -->
+  <p class="message-result" id="matchResult"></p>
+
+  <!-- Botón de verificar -->
+  <button class="check-btn" id="checkButton" onclick="checkMatches()">✔️ Check</button>
+
+  <!-- Botón de reinicio -->
+  <button class="retry-btn" id="tryAgainButton" style="display:none;" onclick="setupMatchActivity()">🔄 Try again</button>
+</article>
+
+</section> <!----End Grammar-->
+
+<!-- Speaking -->
+
+<section id="b1-speaking" class="subtab-content" style="display: none;">
+  <h3>🗣️ Speaking Section</h3>
+  <div class="speaking-exercise">
+
+    <!-- Tarjeta 1: Traveling -->
+    <article class="activity-card" data-dialogos='[
+      { "pregunta": "Hi! I need to book a flight to Madrid.", "respuesta": "Sure! What’s your preferred departure date?" },
+      { "pregunta": "Next Saturday.", "respuesta": "Great! Do you need extra luggage space?" },
+      { "pregunta": "No, just a carry-on.", "respuesta": "Your ticket is confirmed. Arrival in Madrid is at 3 PM." },
+      { "pregunta": "Perfect! Any chance of a delay?", "respuesta": "No delays expected! Safe travels!" }
+    ]'>
+      <p>🧳 <strong>Topic:</strong> Traveling!</p>  
+      <p><strong>Say aloud:</strong> <span class="fraseObjetivo"></span></p>
+      <button class="speakBtn">🎤 Speak</button>
+      <button class="repeatPhraseBtn">🔊 Listen</button>
+      <p class="resultado"></p>
+      <p class="mensajeError error-message hidden">❌ Incorrect. Try again.</p>
+      <button class="retryBtn hidden">🔄 Retry</button>
+      <p class="message-result"></p>
+      <button class="nextBtn">➡️ Next</button>
+      <button class="repeatAnswerBtn hidden">🗣️ Listen</button>
+    </article>
+
+ <!-- Tarjeta 2: People and Relationships -->
+    <article class="activity-card" data-dialogos='[
+      { "pregunta": "My neighbor just moved away", "respuesta": "Oh no! Were you close?" },
+      { "pregunta": "Not really, but she was friendly.", "respuesta": "I get it. My colleague just changed jobs." },
+      { "pregunta": "That’s tough. Are you still in touch?", "respuesta": "A little. And my cousin is visiting soon!" },
+      { "pregunta": "That’s great! Family time is special.", "respuesta": "Yeah! Different generations bring new stories." }
+           ]'>
+      
+    <p>👨‍👩‍👦‍👦 <strong>Topic:</strong> Connections Everywhere!</p>  
+      <p><strong>Say aloud:</strong> <span class="fraseObjetivo"></span></p>
+      <button class="speakBtn">🎤 Speak</button>
+      <button class="repeatPhraseBtn">🔊 Listen</button>
+      <p class="resultado"></p>
+      <p class="mensajeError error-message hidden">❌ Incorrect. Try again.</p>
+      <button class="retryBtn hidden">🔄 Retry</button>
+      <p class="message-result"></p>
+      <button class="nextBtn">➡️ Next</button>
+      <button class="repeatAnswerBtn hidden" >🗣️ Listen</button>
+    </article>
+  </div>
+</section>  <!--END SPEAKING B1-->
+
+        <!-- Reading -->
+        <section id="b1-reading" class="subtab-content" style="display: none;">
+         <h3>📖 Reading Section</h3>
+
+          <article class="activity-card">
+            <h4>Daily Routine</h4>
+            <p>Emma wakes up at 7:00 a.m. She stretches and opens the window. The sun is shining, and birds are singing. She smiles.</p>
+            <p>First, Emma takes a shower. She enjoys the warm water and sings her favorite song. After that, she gets dressed and brushes her hair.</p>
+            <p>At 7:30 a.m., Emma packs her bag and checks her phone. She reads a few messages from her friends. "See you later!" one of them says.</p>
+            <p>After a long day, Emma finally comes home. She sits on the couch and turns on the TV. She watches her favorite series for an hour. Then, she feels tired and decides to go to bed.</p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+           <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>What does Emma do in the morning?</strong></p>
+            <button onclick="checkAnswer(this, false)">Go to bed</button>
+            <button onclick="checkAnswer(this, true)">Have breakfast</button>
+            <button onclick="checkAnswer(this, false)">Watch TV</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>
+
+          <article class="activity-card">
+            <h4>At the Zoo</h4>
+            <p>Sammy is excited. Today, she is going to the zoo with her best friend.</p>
+            <p>When they arrive, the first animals they see are elephants. They are big and strong, and one of them is playing with water. "Look! It's spraying water with its trunk!" Sammy laughs.</p>
+            <p>Next, they walk to the giraffes. They are so tall! They eat leaves from the highest trees. "I wish I could reach that high," Sammy says.</p>
+            <p>Then, they visit the monkeys. The monkeys jump from tree to tree, making funny sounds. One little monkey looks at Sammy and tilts its head. "You are so funny!" Sammy says.</p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+           <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>Which animal does the girl like the most?</strong></p>
+            <button onclick="checkAnswer(this, false)">Elephant</button>
+            <button onclick="checkAnswer(this, false)">Giraffe</button>
+            <button onclick="checkAnswer(this, true)">Monkey</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>
+
+          <article class="activity-card">
+            <h4>Weekend Plans</h4>
+            <p>Leo sits on his bed, thinking. The weekend is coming, and he doesn’t know what to do.</p>
+            <p>He has three ideas. First, he could visit his grandmother. She always makes delicious cookies, and they could talk for hours.</p>
+            <p>Second, he could go to the beach. He loves swimming and feeling the warm sand under his feet.</p>
+            <p>Third, he could play football with his friends. They have a big match on Saturday, and he doesn’t want to miss it!</p>
+            <button onclick="speakReadingText(this)">🔊 Read aloud</button>
+            <button class="stop-btn" style="display: none;" onclick="stopReading(this)">⏹️ Stop</button>
+
+
+            <p><strong>What will the boy do on Sunday?</strong></p>
+            <button onclick="checkAnswer(this, false)">Go to the beach</button>
+            <button onclick="checkAnswer(this, false)">Visit grandma</button>
+            <button onclick="checkAnswer(this, true)">Play soccer</button>
+            <p class="message-result"></p>
+            <button class="retry-btn" onclick="resetCard(this)" style="display: none;">🔄 Try Again</button>
+          </article>  
+
+   </section> <!----End Reading-->
+</section> <!---End B1-->
+
+<!-- Navegación global entre subtabs -->
+<div id="navigation-buttons" style="display: flex; justify-content: space-between; margin-top: 2rem;">
+  <div id="last-section-btn" style="text-align: left; display: none;">
+    <button onclick="mostrarSubtabAnterior()" style="font-size: 1.2rem;">⬅️ Last</button>
+  </div>
+
+  <div id="next-section-btn" style="text-align: right;">
+    <button onclick="mostrarSiguienteSubtab()" style="font-size: 1.2rem;">➡️ Next</button>
+  </div>
+</div>
+
+      </section>
+    </main>
+  </div>
+
+  <footer>
+  <h5>&copy; Mahanaym 2025 By Elizabeth Román</h5>
+</footer>
+ <script src="scriptb1plus.js"></script>
+<!-- Botón logout (estudiante) -->
+<button id="logoutBtnStudent" style="position:fixed; top:10px; right:10px; z-index:999; background:#ff6b6b; color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:bold; font-size:14px;">🚪 Logout</button>
+</body>
+</html>

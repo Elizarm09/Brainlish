@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Teacher Account</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container" style="max-width: 500px; height: auto; padding: 50px;">
+        <div class="form-container" style="width: 100%; position: static;">
+            <form id="createTeacherForm">
+                <h1>Create Teacher Account</h1>
+                <p style="color: #e0d0ff; margin-bottom: 30px;">Only for authorized teachers</p>
+
+                <label>Teacher E-mail:</label>
+                <input type="email" id="teacherEmail" placeholder="prof@school.edu" required />
+
+                <label>Password:</label>
+                <input type="password" id="teacherPassword" placeholder="Secure password" required />
+
+                <button type="submit">Create Account</button>
+
+                <div class="register-link" style="margin-top: 25px;">
+                    <a href="index.html">Back to Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* === Estilos generales === */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom, #f0f8ff, #e0f7fa);
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+header {
+  background-color: #56c9ed; /* Azul vibrante */
+  padding: 1rem;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #ffffff; /* Texto blanco */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.logo-title img {
+  height: 80px;
+  width: 80px;
+  background-color: white;
+  border-radius: 200px;
+}
+
+
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin: 6px 0;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+/*SIDEBAR*/
+.sidebar {
+  order: 0; /* Sidebar primero */
+  flex-shrink: 0;
+}
+
+.subtab-content {
+  max-width: 100%; /* ← Asegura que el contenido no se desborde */
+  overflow-x: auto; /* ← Permite desplazamiento horizontal si es necesario */
+}
+
+/* Estado Colapsado: La "Regleta de Logos" */
+.sidebar.collapsed {
+  width: 60px; /* Ancho pequeño para solo iconos */
+}
+
+/* Flecha de Toggle (Ajustada para estar dentro o justo al lado del menú) */
+.toggle-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  margin-bottom: 10px;
+  display: block;
+  width: 100%;
+  text-align: right;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed .toggle-arrow {
+  transform: rotate(180deg); /* Gira la flecha cuando está colapsado */
+  text-align: center;
+}
+
+/* Contenedor de botones de subpestaña */
+.subtabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Estilo de cada botón de subpestaña */
+.subtab-button {
+  background-color: #e0f7fa;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #004d40;
+  transition: background-color 0.3s ease, padding 0.3s ease;
+  
+  /* Configuración Flex para alinear Icono y Etiqueta */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  white-space: nowrap; /* Evita que el texto se rompa */
+}
+
+.subtab-button:hover,
+.subtab-button:focus {
+  background-color: #b2ebf2;
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Ocultar la etiqueta de texto cuando el sidebar está colapsado */
+.sidebar.collapsed .subtab-label {
+  display: none;
+}
+
+/* Centrar el icono cuando el sidebar está colapsado */
+.sidebar.collapsed .subtab-button {
+  padding: 0.5rem 0; /* Menos padding horizontal */
+  justify-content: center; /* Centra el icono */
+}
+
+.next-button, .prev-button {
+  background-color: #5bd1c5;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  margin-top: 1rem;
+ }
+ .main-content {
+    flex-grow: 1;
+    width: calc(100% - 60px); /* Ajusta el ancho del contenido */
+    background-color: #e0f7fa;
+    min-width: 0;
+  }
+ 
+
+  .section {
+    margin: 20px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Sub tab content styles */
+.subtab-content {
+  background-color: #e0f7fa;
+  padding: 1rem 1.5rem;
+  border-radius: 0 15px 15px 15px;
+  margin-top: 0;
+}
+
+/* Listening  */
+.subtab-content-listening p{
+  color: gray;
+}
+.image-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las imágenes se ajusten en varias filas */
+    gap: 10px;       /* Espacio entre las imágenes */
+    justify-content: center; /* Centra el contenido */
+}
+
+.play-word {
+    flex: 1 1 100px; /* Ancho mínimo */
+    max-width: 120px; /* Máximo ancho de cada contenedor */
+    text-align: center; /* Centra el texto y la imagen */
+    margin-bottom: 1rem; /* Espacio entre filas */
+    list-style-type: none;      /* Elimina las viñetas de la lista */
+    margin: 0;                  /* Asegura que no haya margen adicional */
+    max-width: 100px;           /* Máximo ancho de los contenedores */
+}
+
+
+.play-word h1 {
+    font-size: 1.2em; /* Tamaño del encabezado */
+    margin: 0;        /* Elimina margen */
+}
+
+
+.play-word p {
+    margin: 0;        /* Elimina margen */
+    color: gray;
+}
+
+.play-word img {
+    width: 100%;      /* Ajusta las imágenes al contenedor */
+    height: auto;     /* Mantiene la proporción */
+    cursor: pointer;  /* Cambia el cursor al pasar sobre la imagen */
+}
+
+
+/* Estilos para las tarjetas y botones */
+.card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-5px);
+  outline: none;
+}
+
+button {
+  background-color: #5bd1c5;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover,
+button:focus {
+  background-color: #c8e4ff;
+  transform: scale(1.05);
+  outline: 3px solid #248be4;
+  outline-offset: 2px;
+}
+
+/* === Estilos de las actividades === */
+.activity-card {
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+  border: 2px solid #b2ebf2;
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+/*ENLAZAR IMÁGENES*/
+
+.match-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 1rem 0;
+}
+
+.match-item {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background-color: #e0f7fa;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.match-item:hover {
+  background-color: #b2ebf2;
+  transform: scale(1.05);
+}
+
+.match-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border-color 0.3s ease;
+}
+
+.match-image:hover {
+  transform: scale(1.05);
+}
+
+.pair-color-0 { border-color: #cb71f8; background-color: #fee2e2; }
+.pair-color-1 { border-color: #60a5fa; background-color: #dbeafe; }
+.pair-color-2 { border-color: #34d399; background-color: #d1fae5; }
+.pair-color-3 { border-color: #fbbf24; background-color: #fef3c7; }
+.pair-color-4 { border-color: #a78bfa; background-color: #ede9fe; }
+
+.message-result {
+  font-weight: bold;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.message-result.success { color: green; }
+.message-result.error { color: red; }
+
+
+/* === DRAG AND DROP ACTIVITY === */
+.sentence-box {
+  min-height: 50px;
+  padding: 10px;
+  margin-top: 1rem;
+  background-color: #f0f8ff;
+  border: 2px dashed #a2d2ff;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word-button {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  border: none;
+  margin: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.word-button:hover {
+  background-color: #bfdbfe;
+}
+
+.message-result {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.message-result.success {
+  color: green;
+}
+
+.message-result.error {
+  color: red;
+}
+
+
+/* === Actividad de Listening === */
+
+#b1-listening {
+  padding: 10px;
+  background: #f5f9ff;
+  border-radius: 8px;
+}
+#b1-grammar {
+  padding: 10px;
+  background: #f5f9ff;
+  border-radius: 8px;
+}
+#b1-speaking {
+  padding: 10px;
+  background: #f5f9ff;
+  border-radius: 8px;
+}
+#b1-reading {
+  padding: 10px;
+  background: #f5f9ff;
+  border-radius: 8px;
+}
+
+/* Estilo para los enlaces de tema */
+.topic-link {
+  display: inline-block; /* Muestra el enlace como un bloque en línea */
+  background-color: #006eff; /* Color de fondo del enlace */
+  color: #c05f5f; /* Color del texto */
+  font-weight: 600; /* Grosor de la fuente */
+  padding: 12px 24px; /* Espaciado interno (arriba/abajo y izquierda/derecha) */
+  border-radius: 30px; /* Bordes redondeados */
+  text-decoration: none; /* Quita el subrayado del enlace */
+  font-size: 1.1rem; /* Tamaño de fuente */
+  box-shadow: 2px 2px 6px rgba(19, 188, 24, 0.15); /* Sombra del enlace */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Transiciones suaves para el fondo y la transformación */
+}
+
+/* Estilo para la lista de temas */
+.topic-list {
+    list-style-type: none; /* Elimina los puntos de la lista */
+    padding: 0; /* Quita el espaciado interno */
+}
+
+/* Estilo para cada elemento de la lista de temas */
+.topic-list li {
+    margin: 5px 0; /* Margen vertical entre los elementos de la lista */
+}
+
+/* Estilo para los enlaces dentro de la lista de temas */
+.topic-list a {
+    color: rgb(0, 0, 0); /* Color del texto del enlace */
+    text-decoration: none; /* Quita el subrayado del enlace */
+    padding: 10px 15px; /* Espaciado interno */
+    border-radius: 5px; /* Bordes redondeados */
+    transition: background-color 0.3s; /* Transición suave para el fondo al pasar el mouse */
+}
+
+/* Estilo para el enlace al pasar el mouse */
+.topic-list a:hover {
+    background-color: #da69ff90; /* Cambia el color de fondo al pasar el mouse */
+}
+
+/* === Estilos al pasar el mouse o enfocar con teclado === */
+.topic-link:hover,
+.topic-link:focus {
+  background-color: #bfdbfe; /* Cambia el color de fondo al pasar el mouse o enfocar */
+  transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+  outline: 2px solid #1e40af; /* Añade un contorno al enfocarlo */
+  outline-offset: 3px; /* Espacio entre el contorno y el elemento */
+}
+
+/* Estilo para la sección de temas */
+.topic-section {
+  background: white; /* Color de fondo blanco */
+  border: 1px solid #cbd5e1; /* Borde gris claro */
+  border-radius: 10px; /* Bordes redondeados */
+  padding: 15px 20px; /* Espaciado interno */
+  margin-bottom: 20px; /* Margen inferior */
+  box-shadow: 0 2px 6px rgb(100 116 139 / 0.1); /* Sombra alrededor de la sección */
+  transition: box-shadow 0.3s ease; /* Transición suave para la sombra */
+}
+
+/* Estilo al pasar el mouse o enfocar dentro de la sección de temas */
+.topic-section:hover,
+.topic-section:focus-within {
+  box-shadow: 0 4px 12px rgb(100 116 139 / 0.25); /* Aumenta la sombra al pasar el mouse o enfocar */
+}
+
+/* Estilo para los encabezados dentro de la sección de temas */
+.topic-section h4 {
+  margin-top: 0; /* Elimina el margen superior */
+  color: #1e40af; /* Color del texto */
+  font-weight: 700; /* Grosor de la fuente */
+  font-size: 1.3em; /* Tamaño de fuente */
+  margin-bottom: 10px; /* Margen inferior */
+}
+
+/* Estilo para los botones dentro de la sección de temas */
+.topic-section button {
+  background-color: #3b82f6; /* Color de fondo del botón */
+  color: white; /* Color del texto del botón */
+  border: none; /* Sin borde */
+  border-radius: 25px; /* Bordes redondeados */
+  padding: 0.5rem 1.25rem; /* Espaciado interno */
+  font-size: 1rem; /* Tamaño de fuente */
+  cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+  display: inline-flex; /* Muestra el botón como un contenedor flexible */
+  align-items: center; /* Alinea los elementos del botón en el centro verticalmente */
+  gap: 8px; /* Espacio entre los elementos dentro del botón */
+  margin-bottom: 15px; /* Margen inferior */
+  transition: background-color 0.25s ease, transform 0.3s ease; /* Transiciones suaves para el fondo y la transformación */
+}
+
+/* Estilo al pasar el mouse o enfocar el botón */
+.topic-section button:hover,
+.topic-section button:focus {
+  background-color: #2563eb; /* Cambia el color de fondo al pasar el mouse */
+  outline: 3px solid #1e40af; /* Añade un contorno al enfocarlo */
+  outline-offset: 2px; /* Espacio entre el contorno y el botón */
+  transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+}
+
+
+
+/* Estilo para las listas dentro de la sección de temas */
+.topic-section ul {
+  list-style: none; /* Elimina los puntos de la lista */
+  padding: 0; /* Quita el espaciado interno */
+  display: flex; /* Muestra la lista como un contenedor flexible */
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en múltiples líneas */
+  gap: 10px; /* Espacio entre los elementos de la lista */
+}
+
+/* Estilo para cada elemento de la lista dentro de la sección de temas */
+.topic-section ul li {
+  background-color: #e0e7ff; /* Color de fondo del elemento de la lista */
+  padding: 7px 14px; /* Espaciado interno */
+  border-radius: 25px; /* Bordes redondeados */
+  font-weight: 600; /* Grosor de la fuente */
+  color: #4260b0; /* Color del texto */
+  box-shadow: 1px 1px 3px rgb(30 58 138 / 0.15); /* Sombra alrededor del elemento de la lista */
+  cursor: default; /* Cambia el cursor a predeterminado */
+  transition: background-color 0.3s ease; /* Transición suave para el fondo */
+}
+
+/* Estilo al pasar el mouse sobre el elemento de la lista */
+.topic-section ul li:hover {
+  background-color: #c7d2fe; /* Cambia el color de fondo al pasar el mouse */
+}
+
+  
+/*--------------SPEAKING-------------------*/
+.error-message {
+  color: red;
+  font-weight: bold;
+}
+
+.correct-message {
+  color: green;
+  font-weight: bold;
+}
+
+button {
+  margin: 5px 0;
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* === Contenedor general de actividades === */
+.activities {
+  width: 90%;
+  max-width: 1100px;
+  margin: 2rem auto;
+  background-color: #e0f7fa;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.activities h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.activity-card {
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+  border: 2px solid #b2ebf2; /* Borde azul para las tarjetas de actividad */
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.activity-card input {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 0.5rem;
+  width: 100%;
+  max-width: 300px;
+}
+ 
+footer {
+  background-color: #a2d2ff; /* Color del footer */
+  text-align: center;
+  padding: 1rem;
+  border-radius: 15px 15px 0 0; /* Bordes redondeados */
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h5 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/*-----MULTIPLE OPTIONS ----*/
+button.selected {
+  background-color: #ffd54f;
+  color: #000;
+  border: 2px solid #ffa000;
+}
+
+/*--------Button results-----------*/
+.btn-resultados {
+  margin-top: 2rem;
+  padding: 12px 20px;
+  font-size: 18px;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-resultados:hover {
+  background-color: #1976d2;
+}
+
+
+/* Responsivo */
+
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 60px; /* Ancho fijo para pantallas pequeñas */
+    flex-shrink: 0; /* Evita que se reduzca más allá de 60px */
+  }
+
+  .sidebar.collapsed {
+    width: 60px; /* Mantener el mismo ancho colapsado */
+  }
+
+  .sidebar.collapsed .subtab-label {
+    display: none; /* Oculta las etiquetas de texto en pantallas pequeñas */
+  }
+
+  .subtab-button {
+    justify-content: center; /* Centra los íconos */
+    padding: 0.5rem 0; /* Menos padding horizontal */
+  }
+
+  .container {
+    flex-direction: row;
+    flex-wrap: wrap; /* Permite que el contenido se acomode si no cabe */
+  }
+
+  .subtab-content {
+    padding: 1.5rem; 
+  }
+  
+  .play-word {
+    flex: 1 1 45%; /* Ajusta el ancho a un 45% en pantallas pequeñas */
+    max-width: none; /* Elimina el máximo ancho */
+    margin-bottom: 1rem; /* Espacio entre filas */
+  }
+}
+
+
+/* Footer styles */
+footer {
+  text-align: center;
+  padding: 1rem;
+}
+h5 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
